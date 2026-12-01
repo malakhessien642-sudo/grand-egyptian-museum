@@ -143,3 +143,70 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   } catch (e) {}
 })();
+(function () {
+  try {
+    var AR = {"ا":"𓄿","أ":"𓄿","إ":"𓄿","آ":"𓄿","ء":"𓄿","ب":"𓃀","ت":"𓏏","ث":"𓋴","ج":"𓎼","ح":"𓎛","خ":"𓐍","د":"𓂧","ذ":"𓆓","ر":"𓂋","ز":"𓊃","س":"𓋴","ش":"𓈙","ص":"𓋴","ض":"𓂧","ط":"𓏏","ظ":"𓆓","ع":"𓂝","غ":"𓎼","ف":"𓆑","ق":"𓈎","ك":"𓎡","ل":"𓂋","م":"𓅓","ن":"𓈖","ه":"𓉔","ة":"𓏏","و":"𓅱","ي":"𓇌","ى":"𓇌","ئ":"𓇌","ؤ":"𓅱","پ":"𓊪","گ":"𓎼"};
+    var DI = {"sh":"𓈙","kh":"𓐍","ch":"𓍿","gh":"𓎼","ph":"𓆑","th":"𓍿"};
+    var LA = {"a":"𓄿","b":"𓃀","c":"𓎡","d":"𓂧","e":"𓇋","f":"𓆑","g":"𓎼","h":"𓉔","i":"𓇋","j":"𓆓","k":"𓎡","l":"𓂋","m":"𓅓","n":"𓈖","o":"𓅱","p":"𓊪","q":"𓈎","r":"𓂋","s":"𓋴","t":"𓏏","u":"𓅱","v":"𓆑","w":"𓅱","y":"𓇌","z":"𓊃"};
+    function word(w) {
+      var out = [], i = 0;
+      w = w.toLowerCase();
+      while (i < w.length) {
+        var two = w.substr(i, 2), c = w.charAt(i), cc = w.charCodeAt(i);
+        if ((cc >= 1611 && cc <= 1618) || cc === 1600) { i++; continue; }
+        if (DI[two]) { out.push(DI[two]); i += 2; }
+        else { if (AR[c]) out.push(AR[c]); else if (LA[c]) out.push(LA[c]); i++; }
+      }
+      return out.join("");
+    }
+    function build() {
+      if (document.getElementById("hieroglyphs")) return;
+      var font = document.createElement("link");
+      font.rel = "stylesheet";
+      font.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap";
+      document.head.appendChild(font);
+      var sec = document.createElement("section");
+      sec.className = "hiero section-padding";
+      sec.id = "hieroglyphs";
+      sec.innerHTML =
+        '<div class="section-heading"><span class="section-eyebrow">TRY IT YOURSELF</span>' +
+        '<h2>Write Your Name In <span>Hieroglyphs</span></h2>' +
+        '<p>Type your name in English or Arabic and see it inside a royal cartouche.</p></div>' +
+        '<div class="hiero-box"><input class="hiero-input" id="hieroInput" type="text" dir="auto" maxlength="40" value="Malak" placeholder="Your name / اكتب اسمك" aria-label="Your name">' +
+        '<div class="hiero-out" id="hieroOut" aria-live="polite"></div>' +
+        '<p class="hiero-note">This is a sound-based approximation using the one-letter hieroglyph signs. It is not the exact ancient spelling, since ancient Egyptian had no signs for most vowels.</p></div>';
+      var footer = document.querySelector(".footer");
+      var wrap = document.querySelector(".site-wrapper");
+      var main = document.querySelector("main");
+      if (main) main.appendChild(sec);
+      else if (footer && footer.parentNode) footer.parentNode.insertBefore(sec, footer);
+      else if (wrap) wrap.appendChild(sec);
+      else return;
+      var input = document.getElementById("hieroInput");
+      var out = document.getElementById("hieroOut");
+      function render() {
+        out.innerHTML = "";
+        input.value.split(/\s+/).forEach(function (w) {
+          var g = word(w);
+          if (!g) return;
+          var el = document.createElement("div");
+          el.className = "hiero-cartouche";
+          el.textContent = g;
+          out.appendChild(el);
+        });
+      }
+      input.addEventListener("input", render);
+      render();
+      var nav = document.querySelector(".navbar");
+      if (nav) {
+        var a = document.createElement("a");
+        a.href = "#hieroglyphs";
+        a.className = "nav-link";
+        a.textContent = "Hieroglyphs";
+        nav.appendChild(a);
+      }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+    else build();
+  } catch (e) {}
+})();
