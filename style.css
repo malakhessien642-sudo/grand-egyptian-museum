@@ -1093,3 +1093,15 @@ img {
 .hiero-cartouche { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 14px 46px 14px 30px; border: 2px solid var(--gold); border-radius: 999px; color: var(--gold-light); font-family: 'Noto Sans Egyptian Hieroglyphs', 'Segoe UI Historic', serif; font-size: clamp(34px, 7vw, 56px); line-height: 1.2; direction: ltr; }
 .hiero-cartouche::after { content: ""; position: absolute; right: 18px; top: 14px; bottom: 14px; width: 3px; background: var(--gold); }
 .hiero-note { color: var(--text-secondary); font-size: 13px; max-width: 520px; margin: 0 auto; }
+/* Ticket booking helper */
+.booking { background: #0d100f; border-top: 1px solid var(--border); text-align: center; }
+.booking-box { max-width: 640px; margin: 0 auto; text-align: left; padding: 30px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
+.booking-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+.booking-row label { color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+.booking-row input, .booking-row select { width: 100%; padding: 13px 16px; background: #151716; border: 1px solid var(--border); color: var(--text-primary); font-family: var(--font-body); font-size: 15px; outline: none; color-scheme: dark; }
+.booking-row input:focus, .booking-row select:focus { border-color: var(--gold); }
+.booking-summary { margin: 28px 0 24px; padding: 20px; border: 1px solid var(--gold); background: rgba(197,161,90,0.07); color: var(--text-primary); font-size: 14px; line-height: 1.9; }
+.booking-summary strong { color: var(--gold-light); }
+.booking-total { font-family: var(--font-heading); font-size: 26px; color: var(--gold-light); margin-top: 6px; }
+.booking-box .btn { width: 100%; cursor: pointer; }
+.booking-note { color: var(--text-secondary); font-size: 12px; margin-top: 16px; text-align: center; }
