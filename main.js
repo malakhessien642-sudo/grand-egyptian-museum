@@ -534,4 +534,61 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start);
   } catch (e) {}
+})();/* ===== Light / Dark theme toggle ===== */
+(function () {
+  try {
+    var KEY = "gemTheme";
+    var css = document.createElement("style");
+    css.textContent =
+      "html[data-theme='light']{--bg-primary:#faf6ec;--bg-secondary:#f1eadb;--bg-card:#ffffff;--gold:#9a7424;--gold-light:#7a5a14;--text-primary:#1c1a15;--text-secondary:#5d5849;--border:rgba(154,116,36,.35)}" +
+      "html[data-theme='light'] body{background:#faf6ec;color:#1c1a15}" +
+      "html[data-theme='light'] .header,html[data-theme='light'] .header.scrolled{background:rgba(250,246,236,.95)}" +
+      "html[data-theme='light'] .navbar{background:#faf6ec}" +
+      "html[data-theme='light'] .about,html[data-theme='light'] .exhibitions,html[data-theme='light'] .explore,html[data-theme='light'] .visit,html[data-theme='light'] .hiero,html[data-theme='light'] .booking,html[data-theme='light'] section{background-color:#faf6ec}" +
+      "html[data-theme='light'] .hiero,html[data-theme='light'] .booking,html[data-theme='light'] .visit{background:#f1eadb}" +
+      "html[data-theme='light'] footer,html[data-theme='light'] .footer{background:#e9e0cc;color:#1c1a15}" +
+      "html[data-theme='light'] .booking-row input,html[data-theme='light'] .booking-row select{background:#fff;color:#1c1a15;color-scheme:light}" +
+      "html[data-theme='light'] .booking-summary{background:rgba(154,116,36,.1)}" +
+      "html[data-theme='light'] .gem-card{background:#fffdf7}" +
+      "html[data-theme='light'] .gem-card input{background:#fff}" +
+      "html[data-theme='light'] .gem-msg{color:#7a5a14}" +
+      "html[data-theme='light'] .gem-msg.err,html[data-theme='light'] .gem-bk button{color:#c62828}" +
+      "html[data-theme='light'] button.btn-secondary,html[data-theme='light'] .btn-secondary{color:#1c1a15;border-color:rgba(28,26,21,.5)}" +
+      "html[data-theme='light'] .btn-primary,html[data-theme='light'] .gem-acct-btn:hover{color:#fff}" +
+      "html[data-theme='light'] .hero,html[data-theme='light'] .hero *{color:#f5f1e8}" +
+      "html[data-theme='light'] .hero .btn-secondary{color:#fff;border-color:rgba(255,255,255,.6)}" +
+      "html[data-theme='light'] .hero .btn-primary{color:#090909}" +
+      "html[data-theme='light'] .menu-toggle span{background:#1c1a15}" +
+      "#gemThemeBtn{background:transparent;border:1px solid var(--gold);color:var(--gold);width:38px;height:38px;font-size:17px;line-height:1;cursor:pointer;margin-inline-end:8px;flex-shrink:0}" +
+      "#gemThemeBtn:hover{background:var(--gold);color:#fff}";
+    document.head.appendChild(css);
+
+    function get() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function apply(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      var b = document.getElementById("gemThemeBtn");
+      if (b) {
+        b.textContent = t === "light" ? "\u263E" : "\u2600";
+        b.setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+      }
+    }
+    var saved = get();
+    var cur = saved === "light" || saved === "dark" ? saved : "dark";
+    apply(cur);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "gemThemeBtn";
+    var lang = document.getElementById("languageBtn");
+    var host = lang && lang.parentNode ? lang.parentNode : document.querySelector(".header-actions");
+    if (host) host.insertBefore(btn, lang || host.firstChild);
+    apply(cur);
+    btn.onclick = function () {
+      cur = cur === "light" ? "dark" : "light";
+      try { localStorage.setItem(KEY, cur); } catch (e) {}
+      apply(cur);
+    };
+  } catch (e) {}
 })();
