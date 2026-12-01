@@ -1084,3 +1084,12 @@ img {
 }
 #languageBtn { display: none !important; }
 .visit-detail a { color: #c9a45c; text-decoration: underline; }
+/* Hieroglyph name writer */
+.hiero { background: #0b0d0c; border-top: 1px solid var(--border); text-align: center; }
+.hiero-box { max-width: 720px; margin: 0 auto; }
+.hiero-input { width: 100%; max-width: 420px; padding: 14px 18px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text-primary); font-family: var(--font-body); font-size: 16px; text-align: center; outline: none; }
+.hiero-input:focus { border-color: var(--gold); }
+.hiero-out { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin: 40px 0 20px; min-height: 110px; }
+.hiero-cartouche { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 14px 46px 14px 30px; border: 2px solid var(--gold); border-radius: 999px; color: var(--gold-light); font-family: 'Noto Sans Egyptian Hieroglyphs', 'Segoe UI Historic', serif; font-size: clamp(34px, 7vw, 56px); line-height: 1.2; direction: ltr; }
+.hiero-cartouche::after { content: ""; position: absolute; right: 18px; top: 14px; bottom: 14px; width: 3px; background: var(--gold); }
+.hiero-note { color: var(--text-secondary); font-size: 13px; max-width: 520px; margin: 0 auto; }
