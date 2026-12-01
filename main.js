@@ -86,3 +86,33 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 });
+(function () {
+  function run() {
+    var d = document.querySelector(".visit-details");
+    if (d) {
+      d.innerHTML =
+        '<div class="visit-detail"><span class="detail-icon">⌖</span><div><h4>LOCATION</h4>' +
+        '<p>El Remayah Square, Cairo-Alexandria Desert Road, Giza, Egypt</p>' +
+        '<p><a href="https://www.google.com/maps/search/?api=1&query=Grand+Egyptian+Museum" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p></div></div>' +
+        '<div class="visit-detail"><span class="detail-icon">◷</span><div><h4>OPENING HOURS</h4>' +
+        '<p>Wed and Sat: galleries 9:00 AM - 9:00 PM</p>' +
+        '<p>Other days: galleries 9:00 AM - 6:00 PM</p>' +
+        '<p>Last entry one hour before galleries close.</p></div></div>' +
+        '<div class="visit-detail"><span class="detail-icon">✦</span><div><h4>TICKETS (from 1 Nov 2026)</h4>' +
+        '<p>Egyptians: adult EGP 220, student / child / 60+ EGP 110</p>' +
+        '<p>Arab and foreign visitors: adult EGP 1,830, student / child EGP 920</p>' +
+        '<p>Foreign residents of Egypt: adult EGP 920, student / child EGP 460</p>' +
+        '<p>Prices can change. Confirm on the official site.</p></div></div>';
+    }
+    document.querySelectorAll('a[href*="visit-gem.com"]').forEach(function (a) {
+      a.href = "https://tickets.gem.eg/";
+    });
+  }
+  try {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", run);
+    } else {
+      run();
+    }
+  } catch (e) {}
+})();
