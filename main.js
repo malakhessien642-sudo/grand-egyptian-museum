@@ -592,3 +592,215 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   } catch (e) {}
 })();
+/* ===== Arabic / English switch ===== */
+(function () {
+  try {
+    var KEY = "gemLang";
+    var D = {
+      "Home": "الرئيسية", "About": "نبذة", "Exhibitions": "المعارض", "Explore": "استكشاف", "Visit": "الزيارة",
+      "Tickets": "التذاكر", "Hieroglyphs": "الهيروغليفية", "Collections": "المجموعات",
+      "Plan Your Visit": "خطط لزيارتك", "Sign in": "تسجيل الدخول", "My account": "حسابي",
+      "A JOURNEY THROUGH ETERNITY": "رحلة عبر الخلود",
+      "Discover The": "اكتشف", "Grand Egyptian": "المتحف المصري",
+      "Where thousands of years of history meet the wonders of the future. Discover the treasures of ancient Egyptian civilization.": "حيث تلتقي آلاف السنين من التاريخ بعجائب المستقبل. اكتشف كنوز الحضارة المصرية القديمة.",
+      "Explore The Museum": "استكشف المتحف", "Discover Our Story": "اكتشف قصتنا",
+      "GIZA, EGYPT": "الجيزة، مصر", "SCROLL TO DISCOVER": "مرّر للاستكشاف", "EST. FOR ETERNITY": "مؤسَّس للخلود",
+      "BEYOND HISTORY": "ما بعد التاريخ", "A Legacy That": "إرث", "Lives Forever": "يعيش للأبد",
+      "More than a museum. A gateway to the extraordinary civilization of ancient Egypt.": "أكثر من مجرد متحف. بوابة إلى حضارة مصر القديمة الاستثنائية.",
+      "EGYPTIAN HERITAGE": "التراث المصري", "OUR STORY": "قصتنا",
+      "Preserving The Past, Inspiring The Future.": "نحافظ على الماضي ونُلهم المستقبل.",
+      "The Grand Egyptian Museum is a cultural destination dedicated to celebrating Egypt's extraordinary heritage and sharing its timeless treasures with the world.": "المتحف المصري الكبير وجهة ثقافية تحتفي بتراث مصر الاستثنائي وتشارك كنوزه الخالدة مع العالم.",
+      "Experience the stories, art, and achievements of one of history's greatest civilizations.": "عِش قصص وفنون وإنجازات واحدة من أعظم حضارات التاريخ.",
+      "Discover More": "اكتشف المزيد", "→": "←", "↗": "↖",
+      "EXPLORE OUR COLLECTIONS": "استكشف مجموعاتنا",
+      "Explore extraordinary stories from ancient Egyptian civilization.": "استكشف قصصًا استثنائية من الحضارة المصرية القديمة.",
+      "ROYAL HERITAGE": "التراث الملكي", "ANCIENT CIVILIZATION": "الحضارة القديمة", "ROYAL COLLECTION": "المجموعة الملكية",
+      "Tutankhamun": "توت عنخ آمون", "Ancient Egypt": "مصر القديمة", "Royal Treasures": "الكنوز الملكية",
+      "Discover the treasures and fascinating story of the young pharaoh.": "اكتشف كنوز الفرعون الشاب وقصته المذهلة.",
+      "Journey through the art, culture, and achievements of ancient Egypt.": "رحلة عبر فنون مصر القديمة وثقافتها وإنجازاتها.","Discover remarkable objects connected to Egypt's royal history.": "اكتشف قطعًا رائعة مرتبطة بتاريخ مصر الملكي.",
+      "Explore Collection →": "استكشف المجموعة ←", "Explore Collection": "استكشف المجموعة",
+      "Explore The": "استكشف", "A WORLD OF DISCOVERY": "عالم من الاكتشاف",
+      "Every corner holds a story waiting to be discovered.": "في كل ركن قصة تنتظر من يكتشفها.",
+      "Grand Staircase": "الدرج الكبير", "Ancient Artifacts": "الآثار القديمة", "Royal Collections": "المجموعات الملكية", "Khufu's Solar Boat": "مركب خوفو الشمسية",
+      "A remarkable architectural experience.": "تجربة معمارية مذهلة.",
+      "Discover objects from thousands of years ago.": "اكتشف قطعًا عمرها آلاف السنين.",
+      "Explore the legacy of ancient Egyptian royalty.": "استكشف إرث ملوك مصر القدماء.",
+      "Discover an extraordinary piece of ancient history.": "اكتشف قطعة استثنائية من التاريخ القديم.",
+      "All 5,398 objects found in Tutankhamun's tomb are shown together for the first time since Howard Carter discovered it in 1922. They fill two dedicated galleries.": "تُعرض معًا لأول مرة جميع القطع الـ 5,398 التي وُجدت في مقبرة توت عنخ آمون منذ اكتشفها هوارد كارتر عام 1922. وتشغل قاعتين مخصصتين.",
+      "The main galleries cover Egyptian history from about 7000 BCE to 394 CE. The GEM is the world's largest museum dedicated to a single civilisation.": "تغطي القاعات الرئيسية تاريخ مصر من نحو 7000 ق.م حتى 394 م. والمتحف المصري الكبير هو أكبر متحف في العالم مخصص لحضارة واحدة.",
+      "Four nested gilded shrines once surrounded Tutankhamun's sarcophagus. He was buried in three coffins, and the innermost one is solid gold.": "أربعة مقاصير مذهّبة متداخلة كانت تحيط بتابوت توت عنخ آمون. ودُفن في ثلاثة توابيت، أعمقها من الذهب الخالص.",
+      "The staircase rises through six levels and covers more than 6,000 square metres. At the top, a window frames the Pyramids of Giza.": "يرتفع الدرج عبر ستة مستويات ويمتد على أكثر من 6,000 متر مربع. وفي أعلاه نافذة تطل على أهرامات الجيزة.",
+      "Around 50,000 artefacts are on display. A 3,200-year-old statue of Ramesses II, weighing about 83 tonnes, welcomes visitors.": "يُعرض نحو 50,000 قطعة أثرية. ويستقبل الزوار تمثال لرمسيس الثاني عمره 3,200 عام ووزنه نحو 83 طنًا.","This page only estimates the price. No payment is taken here and no ticket is reserved. Prices can change, so confirm them on the official site.": "هذه الصفحة تقدّر السعر فقط. لا يتم الدفع هنا ولا يتم حجز أي تذكرة. قد تتغير الأسعار، لذا يُرجى التأكد منها على الموقع الرسمي.",
+      "Save this booking to my account": "احفظ هذا الحجز في حسابي",
+      "Saved to your account. See it under My account.": "تم الحفظ في حسابك. شاهده في «حسابي».",
+      "Saving...": "جارٍ الحفظ...",
+      "TRY IT YOURSELF": "جرّب بنفسك", "Write Your Name In": "اكتب اسمك", "Type your name in English or Arabic and see it inside a royal cartouche.": "اكتب اسمك بالعربية أو الإنجليزية وشاهده داخل خرطوش ملكي.",
+      "This is a sound-based approximation using the one-letter hieroglyph signs. It is not the exact ancient spelling, since ancient Egyptian had no signs for most vowels.": "هذه كتابة تقريبية حسب النطق باستخدام علامات الحروف المفردة. وليست الهجاء القديم الدقيق، لأن المصرية القديمة لم تكن فيها علامات لمعظم أحرف العلة.",
+      "EXPLORE": "استكشف", "OFFICIAL LINKS": "روابط رسمية", "Official Museum Website": "الموقع الرسمي للمتحف", "Visit & Tickets": "الزيارة والتذاكر",
+      "Connecting the world with the wonders of ancient Egyptian civilization.": "نربط العالم بعجائب الحضارة المصرية القديمة.",
+      "Designed with respect for Egyptian heritage.": "صُمم باحترام للتراث المصري.",
+      "Create account": "إنشاء حساب", "Sign in to save and see your bookings.": "سجّل الدخول لتحفظ حجوزاتك وتشاهدها.",
+      "Create a free account to save your bookings.": "أنشئ حسابًا مجانيًا لحفظ حجوزاتك.",
+      "Continue with Google": "المتابعة باستخدام جوجل", "No account? Create one": "ليس لديك حساب؟ أنشئ حسابًا", "Have an account? Sign in": "لديك حساب؟ سجّل الدخول",
+      "Enter your email and password.": "أدخل بريدك الإلكتروني وكلمة المرور.", "Please wait...": "من فضلك انتظر...",
+      "Sign out": "تسجيل الخروج", "Signed in": "تم تسجيل الدخول", "Loading your bookings...": "جارٍ تحميل حجوزاتك...",
+      "No saved bookings yet. Save one from the booking page.": "لا توجد حجوزات محفوظة بعد. احفظ حجزًا من صفحة الحجز.",
+      "Remove": "حذف", "Accounts are not set up yet.": "الحسابات لم تُفعّل بعد.", "Sign in to save your booking.": "سجّل الدخول لحفظ حجزك.",
+      "This email already has an account. Try signing in.": "هذا البريد لديه حساب بالفعل. جرّب تسجيل الدخول.",
+      "That email doesn't look right.": "البريد الإلكتروني غير صحيح.","Password must be at least 6 characters.": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+      "Wrong email or password.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "Sign-in window was closed.": "تم إغلاق نافذة تسجيل الدخول.",
+      "This website address is not allowed yet in Firebase (Authorized domains).": "عنوان هذا الموقع غير مسموح به بعد في Firebase (Authorized domains).",
+      "This sign-in method is not turned on in Firebase yet.": "طريقة تسجيل الدخول هذه غير مفعّلة بعد في Firebase.",
+      "Firestore rules are not set yet.": "قواعد Firestore لم تُضبط بعد.", "No internet connection.": "لا يوجد اتصال بالإنترنت.",
+      "Email": "البريد الإلكتروني", "Password (6+ characters)": "كلمة المرور (6 أحرف أو أكثر)",
+      "Back to top": "العودة للأعلى"
+    };
+    var TT = {
+      "Egyptian, adult": "مصري، بالغ", "Egyptian, student / child / 60+": "مصري، طالب / طفل / فوق 60 سنة",
+      "Arab or foreign visitor, adult": "زائر عربي أو أجنبي، بالغ", "Arab or foreign visitor, student / child": "زائر عربي أو أجنبي، طالب / طفل",
+      "Foreign resident of Egypt, adult": "أجنبي مقيم في مصر، بالغ", "Foreign resident of Egypt, student / child": "أجنبي مقيم في مصر، طالب / طفل"
+    };
+    var DAY = { Sunday: "الأحد", Monday: "الإثنين", Tuesday: "الثلاثاء", Wednesday: "الأربعاء", Thursday: "الخميس", Friday: "الجمعة", Saturday: "السبت" };
+    function tt(x) { return TT[x] || x; }
+    function core(s) { return s.replace(new RegExp(String.fromCharCode(8217), "g"), "'").replace(/\s+/g, " ").trim(); }
+    function tr(s, node) {
+      var m, lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], c = core(s);
+      if (!c) return s;
+      var out = null;
+      if (c === "Museum") {
+        out = node && node.parentNode && node.parentNode.closest && node.parentNode.closest("h1") ? "الكبير" : "المتحف";
+      } else if (c === "Visit") {
+        out = node && node.parentNode && node.parentNode.closest && node.parentNode.closest("h2") ? "زيارتك" : "الزيارة";
+      } else if (c === "Hieroglyphs") {
+        out = node && node.parentNode && node.parentNode.closest && node.parentNode.closest("h2") ? "بالهيروغليفية" : "الهيروغليفية";
+      } else if (c === "Exhibitions") {
+        out = "المعارض";
+      } else if (D.hasOwnProperty(c)) {
+        out = D[c];
+      } else if ((m = c.match(/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday) (\d{4}-\d{2}-\d{2})$/))) {
+        out = DAY[m[1]] + " " + String.fromCharCode(8206) + m[2] + String.fromCharCode(8206);
+      } else if ((m = c.match(/^(\d{4}-\d{2}-\d{2}) \((Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)\)$/))) {
+        out = String.fromCharCode(8206) + m[1] + String.fromCharCode(8206) + " (" + DAY[m[2]] + ")";
+      } else if ((m = c.match(/^(\d+) x (.+) at EGP ([\d,]+)$/))) {out = m[1] + " × " + tt(m[2]) + " بسعر " + m[3] + " جنيه";
+      } else if ((m = c.match(/^(\d+) x (.+)$/))) {
+        out = m[1] + " × " + tt(m[2]);
+      } else if ((m = c.match(/^Estimated total: EGP ([\d,]+)$/))) {
+        out = "الإجمالي التقريبي: " + m[1] + " جنيه";
+      } else if ((m = c.match(/^(.+) - EGP ([\d,]+)$/)) && TT[m[1]]) {
+        out = TT[m[1]] + " - " + m[2] + " جنيه";
+      } else if ((m = c.match(/^9:00 AM - (6:00 PM|9:00 PM) \(last entry one hour before closing\)$/))) {
+        out = "9:00 ص - " + (m[1] === "6:00 PM" ? "6:00" : "9:00") + " م (آخر دخول قبل الإغلاق بساعة)";
+      } else if ((m = c.match(/^Your saved bookings \((\d+)\):$/))) {
+        out = "حجوزاتك المحفوظة (" + m[1] + "):";
+      } else if ((m = c.match(/^\xa9 (\d{4}) Grand Egyptian Museum Experience\.$/))) {
+        out = String.fromCharCode(169) + " " + m[1] + " تجربة المتحف المصري الكبير.";
+      } else if ((m = c.match(/^Something went wrong\. ?(.*)$/))) {
+        out = "حدث خطأ ما. " + m[1];
+      }
+      return out === null ? s : lead + out + trail;
+    }
+
+    var lang = "en";
+    try { lang = localStorage.getItem(KEY) === "ar" ? "ar" : "en"; } catch (e) {}
+
+    var css = document.createElement("style");
+    css.textContent =
+      "#gemLangBtn{background:transparent;border:1px solid var(--gold);color:var(--gold);min-width:38px;height:38px;padding:0 8px;font-size:14px;font-weight:700;line-height:1;cursor:pointer;margin-inline-end:6px;flex-shrink:0;font-family:'Cairo',var(--font-body),sans-serif}" +
+      "#gemLangBtn:hover{background:var(--gold);color:#fff}" +
+      "#languageBtn{display:none!important}" +
+      "@media(max-width:480px){#gemLangBtn,#gemThemeBtn{min-width:34px;height:34px;width:auto;margin-inline-end:4px}.header-actions{gap:6px}}" +
+      "html[dir='rtl'] body *:not(.hiero-cartouche):not(.hiero-out):not(.logo-symbol):not(.detail-icon){letter-spacing:0!important;text-transform:none!important}" +
+      "html[dir='rtl'] body,html[dir='rtl'] h1,html[dir='rtl'] h2,html[dir='rtl'] h3,html[dir='rtl'] h4,html[dir='rtl'] p,html[dir='rtl'] a:not(.logo),html[dir='rtl'] button,html[dir='rtl'] input,html[dir='rtl'] select,html[dir='rtl'] label,html[dir='rtl'] span:not(.logo-symbol):not(.detail-icon),html[dir='rtl'] div:not(.hiero-cartouche):not(.hiero-out){font-family:'Cairo','Tajawal',sans-serif}" +
+      "html[dir='rtl'] .logo,html[dir='rtl'] .logo *{font-family:var(--font-heading),serif;direction:ltr;text-align:left}" +
+      "html[dir='rtl'] .gem-x{right:auto;left:14px}" +
+      "html[dir='rtl'] .hiero-out{direction:rtl}";
+    document.head.appendChild(css);
+    var fl = document.createElement("link");
+    fl.rel = "stylesheet";
+    fl.href = "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap";
+    document.head.appendChild(fl);
+
+    var map = new WeakMap();
+    var origTitle = document.title;
+    var busy = false, queued = false;
+
+    function skip(n) {
+      var p = n.parentNode;
+      if (!p || !p.closest) return true;
+      var t = p.nodeName;
+      if (t === "SCRIPT" || t === "STYLE" || t === "TEXTAREA") return true;
+      return !!p.closest(".logo,.hiero-out,#gemThemeBtn,#gemLangBtn");
+    }function fixOptions() {
+      document.querySelectorAll("#bkType option").forEach(function (o) {
+        if (o.__gemFix) return;
+        var en = o.textContent;
+        o.__gemFix = true;
+        try { Object.defineProperty(o, "text", { get: function () { return en; }, configurable: true }); } catch (e) {}
+      });
+    }
+    function pass() {
+      busy = true;
+      try {
+        fixOptions();
+        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, list = [];
+        while ((n = w.nextNode())) list.push(n);
+        list.forEach(function (n) {
+          if (skip(n)) return;
+          var r = map.get(n);
+          if (!r) { r = { en: n.data, last: n.data }; map.set(n, r); }
+          else if (n.data !== r.last) { r.en = n.data; r.last = n.data; }
+          var target = lang === "ar" ? tr(r.en, n) : r.en;
+          if (target !== n.data) n.data = target;
+          r.last = n.data;
+        });
+        document.querySelectorAll("input[placeholder]").forEach(function (i) {
+          if (i.id === "hieroInput") return;
+          if (i.__gemPh === undefined || (i.getAttribute("placeholder") !== i.__gemPhLast)) {
+            i.__gemPh = i.getAttribute("placeholder");
+          }
+          var v = lang === "ar" && D.hasOwnProperty(i.__gemPh) ? D[i.__gemPh] : i.__gemPh;
+          if (i.getAttribute("placeholder") !== v) i.setAttribute("placeholder", v);
+          i.__gemPhLast = v;
+        });
+        document.title = lang === "ar" ? "المتحف المصري الكبير" : origTitle;
+        var bt = document.querySelector(".back-to-top");
+        if (bt) bt.setAttribute("aria-label", lang === "ar" ? D["Back to top"] : "Back to top");
+      } catch (e) {}
+      if (obs) obs.takeRecords();
+      busy = false;
+    }
+    function setLang(l) {
+      lang = l;
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      var h = document.documentElement;
+      h.setAttribute("lang", l);
+      h.setAttribute("dir", l === "ar" ? "rtl" : "ltr");
+      var b = document.getElementById("gemLangBtn");
+      if (b) {
+        b.textContent = l === "ar" ? "EN" : String.fromCharCode(1593);
+        b.setAttribute("aria-label", l === "ar" ? "Switch to English" : "التبديل إلى العربية");
+      }
+      pass();
+    }
+    var obs = null;
+    function schedule() {
+      if (busy || queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; pass(); }, 30);
+    }
+    obs = new MutationObserver(schedule);
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "gemLangBtn";
+    var theme = document.getElementById("gemThemeBtn");
+    var old = document.getElementById("languageBtn");
+    var host = theme ? theme.parentNode : (old ? old.parentNode : document.querySelector(".header-actions"));
+    if (host) host.insertBefore(btn, theme || old || host.firstChild);
+    btn.onclick = function () { setLang(lang === "ar" ? "en" : "ar"); };
+    setLang(lang);
+    window.addEventListener("load", function () { setTimeout(pass, 300); });
+  } catch (e) {}
+})();
