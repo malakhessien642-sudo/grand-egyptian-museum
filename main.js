@@ -829,4 +829,22 @@ if(o.call(this,"Back to top")&&!o.call(this,"LOCATION")){for(var e in X)this[e]=
 return o.call(this,k);}});
 setTimeout(function(){var c=document.createComment("");document.body.appendChild(c);document.body.removeChild(c);},400);
 }catch(e){}})();/* Hide official-site buttons */
-(function(){try{var s=document.createElement("style");s.textContent="#bkGo,a.btn[href*='visit-gem.com'],a.btn[href*='tickets.gem.eg']{display:none!important}";document.head.appendChild(s);}catch(e){}})();
+(function(){try{var s=document.createElement("style");s.textContent="#bkGo,a.btn[href*='visit-gem.com'],a.btn[href*='tickets.gem.eg']{display:none!important}";document.head.appendChild(s);}catch(e){}})();/* Intro video */
+(function(){try{
+if(sessionStorage.getItem("gemIntro"))return;
+var ar=localStorage.getItem("gemLang")==="ar",lt=document.documentElement.getAttribute("data-theme")==="light";
+var bg=lt?"#faf6ec":"#080909",fg=lt?"#1c1a15":"#f5f1e8",gd=lt?"#9a7424":"#c5a15a";
+var s=document.createElement("style");
+s.textContent="#gI{position:fixed;inset:0;z-index:99999;background:"+bg+";display:flex;align-items:center;justify-content:center;flex-direction:column}#gI video{max-width:100%;max-height:100%;object-fit:contain;display:none}#gI button{font:600 16px sans-serif;cursor:pointer;border-radius:30px;padding:12px 26px;border:1px solid "+gd+"}#gP{background:"+gd+";color:#fff;font-size:18px!important}#gS{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);color:#fff;border-color:#fff!important}";
+document.head.appendChild(s);
+var d=document.createElement("div");d.id="gI";
+d.innerHTML='<button id="gP"></button><video playsinline preload="auto" src="intro.mp4"></video><button id="gS"></button>';
+document.body.appendChild(d);
+var v=d.querySelector("video"),p=document.getElementById("gP"),k=document.getElementById("gS");
+p.textContent=ar?String.fromCharCode(1588,1594,1617,1604,32,1575,1604,1573,1606,1578,1585,1608):"Play intro";
+k.textContent=ar?String.fromCharCode(1578,1582,1591,1610):"Skip";
+if(ar)d.dir="rtl";
+function c(){try{sessionStorage.setItem("gemIntro","1")}catch(e){}v.pause();d.remove()}
+k.onclick=c;v.onended=c;v.onerror=c;
+p.onclick=function(){p.style.display="none";v.style.display="block";v.play().catch(c)};
+}catch(e){}})();
