@@ -803,4 +803,29 @@ document.addEventListener("DOMContentLoaded", () => {
     setLang(lang);
     window.addEventListener("load", function () { setTimeout(pass, 300); });
   } catch (e) {}
-})();
+})();/* Arabic fix */
+(function(){try{var o=Object.prototype.hasOwnProperty,X={
+"The staircase displays royal statues such as a red granite colossus of King Seti I and a statue of Queen Hatshepsut. Its themes include Royal Image and Kings and Gods.": "يعرض الدرج تماثيل ملكية، منها تمثال ضخم من الجرانيت الأحمر للملك سيتي الأول وتمثال للملكة حتشبسوت. ومن موضوعاته: الصورة الملكية، والملوك والآلهة.",
+"King Khufu's boat is over 42 metres long and about 4,500 years old. It is the oldest and largest wooden artefact found in Egypt.": "يزيد طول مركب الملك خوفو على 42 مترًا ويبلغ عمره نحو 4,500 عام. وهو أقدم وأكبر قطعة خشبية أثرية عُثر عليها في مصر.",
+"YOUR JOURNEY STARTS HERE": "رحلتك تبدأ هنا", "Experience The": "عِش", "Wonder Of Egypt": "عجائب مصر",
+"Plan your visit and discover the extraordinary treasures of ancient Egyptian civilization.": "خطط لزيارتك واكتشف كنوز الحضارة المصرية القديمة الاستثنائية.",
+"LOCATION": "الموقع", "El Remayah Square, Cairo-Alexandria Desert Road, Giza, Egypt": "ميدان الرماية، طريق القاهرة الإسكندرية الصحراوي، الجيزة، مصر",
+"Open in Google Maps": "افتح في خرائط جوجل", "OPENING HOURS": "مواعيد العمل",
+"Wed and Sat: galleries 9:00 AM - 9:00 PM": "الأربعاء والسبت: المعارض من 9:00 ص إلى 9:00 م",
+"Other days: galleries 9:00 AM - 6:00 PM": "باقي الأيام: المعارض من 9:00 ص إلى 6:00 م",
+"Last entry one hour before galleries close.": "آخر دخول قبل إغلاق المعارض بساعة.",
+"TICKETS (from 1 Nov 2026)": "التذاكر (من 1 نوفمبر 2026)",
+"Egyptians: adult EGP 220, student / child / 60+ EGP 110": "المصريون: بالغ 220 جنيهًا، طالب / طفل / فوق 60 سنة 110 جنيهات",
+"Arab and foreign visitors: adult EGP 1,830, student / child EGP 920": "الزوار العرب والأجانب: بالغ 1,830 جنيهًا، طالب / طفل 920 جنيهًا",
+"Foreign residents of Egypt: adult EGP 920, student / child EGP 460": "الأجانب المقيمون في مصر: بالغ 920 جنيهًا، طالب / طفل 460 جنيهًا",
+"Prices can change. Confirm on the official site.": "قد تتغير الأسعار. يُرجى التأكد من الموقع الرسمي.",
+"PLAN YOUR TICKETS": "خطط لتذاكرك", "Book Your": "احجز", "Visit date": "تاريخ الزيارة", "Ticket type": "نوع التذكرة", "Number of visitors": "عدد الزائرين",
+"Choose a date, ticket type and number of visitors to see the price. Payment is done on the official ticketing site.": "اختر التاريخ ونوع التذكرة وعدد الزائرين لمعرفة السعر. الدفع يتم على موقع التذاكر الرسمي.",
+"Date:": "التاريخ:", "Galleries:": "المعارض:", "Tickets:": "التذاكر:",
+"Continue to official tickets": "المتابعة إلى التذاكر الرسمية",
+};
+Object.defineProperty(Object.prototype,"hasOwnProperty",{configurable:true,writable:true,enumerable:false,value:function(k){
+if(o.call(this,"Back to top")&&!o.call(this,"LOCATION")){for(var e in X)this[e]=X[e];Object.defineProperty(Object.prototype,"hasOwnProperty",{configurable:true,writable:true,enumerable:false,value:o});}
+return o.call(this,k);}});
+setTimeout(function(){var c=document.createComment("");document.body.appendChild(c);document.body.removeChild(c);},400);
+}catch(e){}})();
