@@ -116,3 +116,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   } catch (e) {}
 })();
+(function () {
+  var facts = {
+    "tutankhamun": "All 5,398 objects found in Tutankhamun's tomb are shown together for the first time since Howard Carter discovered it in 1922. They fill two dedicated galleries.",
+    "ancient egypt": "The main galleries cover Egyptian history from about 7000 BCE to 394 CE. The GEM is the world's largest museum dedicated to a single civilisation.",
+    "royal treasures": "Four nested gilded shrines once surrounded Tutankhamun's sarcophagus. He was buried in three coffins, and the innermost one is solid gold.",
+    "grand staircase": "The staircase rises through six levels and covers more than 6,000 square metres. At the top, a window frames the Pyramids of Giza.",
+    "ancient artifacts": "Around 50,000 artefacts are on display. A 3,200-year-old statue of Ramesses II, weighing about 83 tonnes, welcomes visitors.",
+    "royal collections": "The staircase displays royal statues such as a red granite colossus of King Seti I and a statue of Queen Hatshepsut. Its themes include Royal Image and Kings and Gods.",
+    "khufu's solar boat": "King Khufu's boat is over 42 metres long and about 4,500 years old. It is the oldest and largest wooden artefact found in Egypt."
+  };
+  function run() {
+    document.querySelectorAll(".exhibition-card, .explore-card").forEach(function (card) {
+      var h = card.querySelector("h3");
+      var p = card.querySelector("p");
+      if (!h || !p) return;
+      var key = h.textContent.replace(/\s+/g, " ").trim().toLowerCase().replace(/’/g, "'");
+      if (facts[key]) p.textContent = facts[key];
+    });
+  }
+  try {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", run);
+    } else {
+      run();
+    }
+  } catch (e) {}
+})();
