@@ -1083,3 +1083,4 @@ img {
   display: none !important;
 }
 #languageBtn { display: none !important; }
+.visit-detail a { color: #c9a45c; text-decoration: underline; }
