@@ -1082,3 +1082,4 @@ img {
 .explore-card .explore-placeholder span {
   display: none !important;
 }
+#languageBtn { display: none !important; }
