@@ -210,3 +210,81 @@ document.addEventListener("DOMContentLoaded", () => {
     else build();
   } catch (e) {}
 })();
+(function () {
+  try {
+    var TYPES = [
+      ["Egyptian, adult", 220],
+      ["Egyptian, student / child / 60+", 110],
+      ["Arab or foreign visitor, adult", 1830],
+      ["Arab or foreign visitor, student / child", 920],
+      ["Foreign resident of Egypt, adult", 920],
+      ["Foreign resident of Egypt, student / child", 460]
+    ];
+    var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    function fmt(n) { return n.toLocaleString("en-US"); }
+    function build() {
+      if (document.getElementById("booking")) return;
+      var sec = document.createElement("section");
+      sec.className = "booking section-padding";
+      sec.id = "booking";
+      var opts = TYPES.map(function (t, i) {
+        return '<option value="' + i + '">' + t[0] + " - EGP " + fmt(t[1]) + "</option>";
+      }).join("");
+      sec.innerHTML =
+        '<div class="section-heading"><span class="section-eyebrow">PLAN YOUR TICKETS</span>' +
+        '<h2>Book Your <span>Visit</span></h2>' +
+        '<p>Choose a date, ticket type and number of visitors to see the price. Payment is done on the official ticketing site.</p></div>' +
+        '<div class="booking-box">' +
+        '<div class="booking-row"><label for="bkDate">Visit date</label><input type="date" id="bkDate"></div>' +
+        '<div class="booking-row"><label for="bkType">Ticket type</label><select id="bkType">' + opts + '</select></div>' +
+        '<div class="booking-row"><label for="bkQty">Number of visitors</label><input type="number" id="bkQty" min="1" max="20" value="1"></div>' +
+        '<div class="booking-summary" id="bkSummary"></div>' +
+        '<a class="btn btn-primary" id="bkGo" href="https://tickets.gem.eg/" target="_blank" rel="noopener noreferrer">Continue to official tickets <span>↗</span></a>' +
+        '<p class="booking-note">This page only estimates the price. No payment is taken here and no ticket is reserved. Prices can change, so confirm them on the official site.</p></div>';
+      var main = document.querySelector("main");
+      var hiero = document.getElementById("hieroglyphs");
+      if (main) main.insertBefore(sec, hiero && hiero.parentNode === main ? hiero : null);
+      else {
+        var footer = document.querySelector(".footer");
+        if (footer && footer.parentNode) footer.parentNode.insertBefore(sec, footer);
+        else return;
+      }
+      var d = document.getElementById("bkDate");
+      var t = document.getElementById("bkType");
+      var q = document.getElementById("bkQty");
+      var s = document.getElementById("bkSummary");
+      var now = new Date();
+      var iso = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+      d.min = iso;
+      d.value = iso;
+      function update() {
+        var n = parseInt(q.value, 10);
+        if (!n || n < 1) n = 1;
+        if (n > 20) n = 20;
+        var tp = TYPES[parseInt(t.value, 10)];
+        var parts = (d.value || iso).split("-");
+        var day = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12).getDay();
+        var late = day === 3 || day === 6;
+        s.innerHTML =
+          "<div><strong>Date:</strong> " + DAYS[day] + " " + d.value + "</div>" +
+          "<div><strong>Galleries:</strong> 9:00 AM - " + (late ? "9:00 PM" : "6:00 PM") + " (last entry one hour before closing)</div>" +
+          "<div><strong>Tickets:</strong> " + n + " x " + tp[0] + " at EGP " + fmt(tp[1]) + "</div>" +
+          '<div class="booking-total">Estimated total: EGP ' + fmt(tp[1] * n) + "</div>";
+      }
+      d.addEventListener("input", update);
+      t.addEventListener("change", update);
+      q.addEventListener("input", update);
+      update();
+      var nav = document.querySelector(".navbar");
+      if (nav) {
+        var a = document.createElement("a");
+        a.href = "#booking";
+        a.className = "nav-link";
+        a.textContent = "Tickets";
+        var hl = nav.querySelector('a[href="#hieroglyphs"]');
+        nav.insertBefore(a, hl || null);
+      }
+    }if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+    else build();
+  } catch (e) {}
+})();
