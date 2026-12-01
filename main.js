@@ -828,4 +828,5 @@ Object.defineProperty(Object.prototype,"hasOwnProperty",{configurable:true,writa
 if(o.call(this,"Back to top")&&!o.call(this,"LOCATION")){for(var e in X)this[e]=X[e];Object.defineProperty(Object.prototype,"hasOwnProperty",{configurable:true,writable:true,enumerable:false,value:o});}
 return o.call(this,k);}});
 setTimeout(function(){var c=document.createComment("");document.body.appendChild(c);document.body.removeChild(c);},400);
-}catch(e){}})();
+}catch(e){}})();/* Hide official-site buttons */
+(function(){try{var s=document.createElement("style");s.textContent="#bkGo,a.btn[href*='visit-gem.com'],a.btn[href*='tickets.gem.eg']{display:none!important}";document.head.appendChild(s);}catch(e){}})();
